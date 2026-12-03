@@ -1,7 +1,7 @@
 <H3>NAME : GOMATHI G</H3>
 <H3>REGISTER NO : 212225230079</H3>
 <H3>EX. NO.6</H3>
-<H3>DATE: 02-12-2026</H3>
+<H3>DATE: 03-12-2026</H3>
 <H1 ALIGN =CENTER>Heart attack prediction using MLP</H1>
 <H3>Aim:</H3>  To construct a  Multi-Layer Perceptron to predict heart attack using Python
 <H3>Algorithm:</H3>
@@ -24,52 +24,74 @@ import pandas as pd
 from sklearn.neural_network import MLPClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import accuracy_score,confusion_matrix,classification_report
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 import matplotlib.pyplot as plt
 
-data=pd.read_csv("C:/Users/acer/Downloads/heart.csv")
-X=data.iloc[:,:-1].values
-y=data.iloc[:,-1].values
+# Load Diabetes Dataset
+data = pd.read_csv("C:/Users/acer/Downloads/diabetes file.txt")
 
-X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2,random_state=42)
-scaler=StandardScaler()
-X_train=scaler.fit_transform(X_train)
-X_test=scaler.transform(X_test)
+# Display Dataset
+print("First 5 Rows:")
+print(data.head())
 
-mlp=MLPClassifier(hidden_layer_sizes=(100,100),max_iter=1000,random_state=42)
-training_loss=mlp.fit(X_train,y_train).loss_curve_
-y_pred=mlp.predict(X_test)
-accuracy=accuracy_score(y_test,y_pred)
-print("Accuracy:",accuracy)
+print("\nDataset Columns:")
+print(data.columns.tolist())
+# Separate Input and Output
+X = data.iloc[:, :-1].values
+y = data.iloc[:, -1].values
 
+# Split the Dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Feature Scaling
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+# Create MLP Classifier
+mlp = MLPClassifier(
+    hidden_layer_sizes=(100, 100),
+    max_iter=1000,
+    random_state=42
+)
+
+# Train the Model
+mlp.fit(X_train_scaled, y_train)
+
+# Get Training Loss
+training_loss = mlp.loss_curve_
+
+# Predict Output
+y_pred = mlp.predict(X_test_scaled)
+
+# Calculate Accuracy
+accuracy = accuracy_score(y_test, y_pred)
+print("\nAccuracy:", accuracy)
+
+# Confusion Matrix
+conf_matrix = confusion_matrix(y_test, y_pred)
+print("\nConfusion Matrix:\n", conf_matrix)
+
+# Classification Report
+classification_rep = classification_report(y_test, y_pred)
+print("\nClassification Report:\n", classification_rep)
+
+# Plot Training Loss
 plt.plot(training_loss)
 plt.title('MLP Training Loss Convergence')
 plt.xlabel('Iteration')
 plt.ylabel('Training Loss')
 plt.show()
 
-X=data.drop('target',axis=1)
-y=data['target']
-X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2,random_state=42)
-scaler=StandardScaler()
-X_train_scaled=scaler.fit_transform(X_train)
-X_test_scaled=scaler.transform(X_test)
-mlp_classifier=MLPClassifier(hidden_layer_sizes=(64,),max_iter=1000,random_state=42)
-mlp_classifier.fit(X_train_scaled,y_train)
-y_pred=mlp_classifier.predict(X_test_scaled)
 
-accuracy=accuracy_score(y_test,y_pred)
-conf_matrix=confusion_matrix(y_test,y_pred)
-classification_rep=classification_report(y_test,y_pred)
-
-print("Accuracy:",accuracy)
-print("Confusion Matrix:\n",conf_matrix)
-print("Classification Report:\n",classification_rep)
 ```
 <H3>Output:</H3>
 
-![alt text](<Screenshot 2026-12-02 083621.png>)
-![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
 
 <H3>Results:</H3>
 Thus, an ANN with MLP is constructed and trained to predict the heart attack using python.
