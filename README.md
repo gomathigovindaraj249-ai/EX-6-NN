@@ -21,28 +21,36 @@ Step 11:Plot the error convergence during training using plt.plot() and plt.show
 ```
 import numpy as np
 import pandas as pd
+import zipfile
 from sklearn.neural_network import MLPClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 import matplotlib.pyplot as plt
 
-# Load Diabetes Dataset
-data = pd.read_csv("C:/Users/acer/Downloads/diabetes file.txt")
+# Load Parkinson's Dataset from ZIP
+zip_path = "C:/Users/acer/Downloads/parkinsons.zip"
+
+with zipfile.ZipFile(zip_path, 'r') as z:
+    data = pd.read_csv(z.open('parkinsons.data'))
 
 # Display Dataset
 print("First 5 Rows:")
 print(data.head())
+
 print("\nDataset Columns:")
 print(data.columns.tolist())
 
+# Remove Name Column
+data = data.drop('name', axis=1)
+
 # Separate Input and Output
-X = data.iloc[:, :-1].values
-y = data.iloc[:, -1].values
+X = data.drop('status', axis=1).values
+y = data['status'].values
 
 # Split the Dataset
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
 # Feature Scaling
@@ -68,7 +76,7 @@ y_pred = mlp.predict(X_test_scaled)
 
 # Calculate Accuracy
 accuracy = accuracy_score(y_test, y_pred)
-print("\nAccuracy:", accuracy)
+print("\nAccuracy:", accuracy * 100, "%")
 
 # Confusion Matrix
 conf_matrix = confusion_matrix(y_test, y_pred)
@@ -89,9 +97,9 @@ plt.show()
 ```
 <H3>Output:</H3>
 
-![alt text](image-1.png)
-![alt text](image-2.png)
-![alt text](image-3.png)
+![alt text](image-4.png)
+![alt text](image-5.png)
+![alt text](image-6.png)
 
 <H3>Results:</H3>
 Thus, an ANN with MLP is constructed and trained to predict the heart attack using python.
