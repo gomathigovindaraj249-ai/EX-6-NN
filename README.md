@@ -33,9 +33,9 @@ data = pd.read_csv("C:/Users/acer/Downloads/diabetes file.txt")
 # Display Dataset
 print("First 5 Rows:")
 print(data.head())
-
 print("\nDataset Columns:")
 print(data.columns.tolist())
+
 # Separate Input and Output
 X = data.iloc[:, :-1].values
 y = data.iloc[:, -1].values
